@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>neel_dev</title>
+    <style>
+        /* --- GEIST TYPEFACE (ELITE ENGINEER MINIMALISM) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            opacity: 0;
+            animation: luxuryFadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes luxuryFadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            outline: none;
+        }
+
+        a:focus-visible {
+            outline: 1px dashed #000000;
+            outline-offset: 4px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 60px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .brand-logo {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .nav-right {
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #666666;
+        }
+
+        main {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 240px 60px 100px 60px;
+            min-height: 100vh;
+        }
+
+        .intro-section {
+            max-width: 1050px;
+            margin-bottom: 100px;
+        }
+
+        .meta-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #888888;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .hero-statement {
+            font-size: 46px;
+            font-weight: 200;
+            line-height: 1.35;
+            letter-spacing: -1px;
+            color: #111111;
+        }
+
+        .hero-statement strong {
+            font-weight: 500;
+            color: #000000;
+        }
+
+        /* --- OPTIMIZED FLUID CANVAS (MOBILE-SAFE ANIMATION) --- */
+        .visual-display {
+            width: 100%;
+            height: 480px;
+            background-color: #fafafa;
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+            background-size: 24px 24px;
+            margin-bottom: 120px;
+            position: relative;
+            border: 1px solid #eeeeee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .system-matrix {
+            width: 70%;
+            max-width: 500px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.4), transparent);
+            position: relative;
+            animation: pulseLine 4s infinite ease-in-out;
+        }
+
+        /* Pure CSS system metric tracker */
+        .system-matrix::before {
+            content: "SYS_STATUS // ACTIVE";
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: monospace;
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #777777;
+            white-space: nowrap;
+        }
+
+        .system-matrix::after {
+            content: "";
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #000000;
+            border-radius: 50%;
+            top: -2px;
+            left: 50%;
+            animation: scanNode 3.5s infinite ease-in-out;
+        }
+
+        @keyframes pulseLine {
+            0%, 100% { opacity: 0.2; transform: scaleX(0.9); }
+            50% { opacity: 0.7; transform: scaleX(1.05); }
+        }
+
+        @keyframes scanNode {
+            0% { left: 5%; }
+            50% { left: 95%; }
+            100% { left: 5%; }
+        }
+
+        /* --- PROJECT LOG GRID --- */
+        .projects-section {
+            margin-bottom: 120px;
+        }
+
+        .project-row {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 40px;
+            padding: 35px 0;
+            border-top: 1px solid #eeeeee;
+            transition: background-color 0.3s ease;
+        }
+
+        .project-row:last-of-type {
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .project-name {
+            grid-column: span 3;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: -0.2px;
+        }
+
+        .project-desc {
+            grid-column: span 6;
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.6;
+            color: #444444;
+        }
+
+        .project-tech {
+            grid-column: span 3;
+            font-size: 12px;
+            font-family: monospace;
+            color: #888888;
+            text-align: right;
+            text-transform: lowercase;
+        }
+
+        /* --- PROFILE DETAIL GRID --- */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 40px;
+            padding-top: 40px;
+        }
+
+        .grid-col-left {
+            grid-column: span 4;
+        }
+
+        .grid-col-right {
+            grid-column: span 8;
+        }
+
+        .section-headline {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 600;
+            color: #000000;
+        }
+
+        .manifesto-text {
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.75;
+            color: #333333;
+            max-width: 750px;
+            margin-bottom: 30px;
+        }
+
+        /* --- CLEAN DIRECT LINKS --- */
+        .connect-links {
+            display: flex;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .luxury-link {
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #000000;
+            display: inline-flex;
+            align-items: center;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .luxury-link::after {
+            content: ' ↗';
+            font-size: 9px;
+            margin-left: 5px;
+            transition: transform 0.2s ease;
+        }
+
+        .luxury-link:hover {
+            color: #666666;
+            border-color: #666666;
+        }
+
+        .luxury-link:hover::after {
+            transform: translate(1px, -1px);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            margin-top: 160px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            letter-spacing: 0.5px;
+            color: #888888;
+            border-top: 1px solid #f5f5f5;
+            padding-top: 40px;
+            padding-bottom: 30px;
+        }
+
+        /* --- BREAKPOINT RESPONSIVENESS (PERFECT MOBILE RE-LAYOUT) --- */
+        @media (max-width: 900px) {
+            .nav-container { padding: 20px 24px; }
+            main { padding: 160px 24px 60px 24px; }
+            .hero-statement { font-size: 26px; line-height: 1.4; letter-spacing: -0.5px; }
+            
+            /* Responsive Canvas Height Scaling */
+            .visual-display { height: 260px; margin-bottom: 80px; background-size: 20px 20px; }
+            .system-matrix { width: 85%; }
+            .system-matrix::before { font-size: 8px; top: -18px; letter-spacing: 1px; }
+
+            .project-row { gap: 10px; padding: 24px 0; }
+            .project-name { grid-column: span 12; font-size: 13px; }
+            .project-desc { grid-column: span 12; font-size: 13px; line-height: 1.5; color: #555555; }
+            .project-tech { grid-column: span 12; text-align: left; margin-top: 2px; font-size: 11px; }
+            
+            .grid-col-left, .grid-col-right { grid-column: span 12; }
+            .details-grid { gap: 15px; }
+            .manifesto-text { font-size: 14px; line-height: 1.6; }
+            .connect-links { flex-direction: column; gap: 20px; margin-top: 25px; }
+            
+            footer { flex-direction: column; gap: 12px; text-align: center; margin-top: 100px; padding-top: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <header>
+        <div class="nav-container">
+            <div class="brand-logo">neel_dev</div>
+            <div class="nav-right">ENGINEERING // 2026</div>
+        </div>
+    </header>
+
+    <!-- CORE SITE CONTENT -->
+    <main>
+        
+        <!-- PRINCIPAL STATEMENT -->
+        <div class="intro-section">
+            <p class="meta-label">Overview</p>
+            <h1 class="hero-statement">
+                Developing clean backend logic and autonomous workflows. Focusing on <strong>Python systems engineering</strong> while mapping lower-level execution frameworks in <strong>C</strong>—engineered toward future research at <strong>IIT / MIT</strong>.
+            </h1>
+        </div>
+
+        <!-- OPTIMIZED RESPONSIVE SCHEMA SYSTEM -->
+        <div class="visual-display">
+            <div class="system-matrix"></div>
+        </div>
+
+        <!-- ACTIVE PROJECT LOG -->
+        <div class="projects-section">
+            <p class="meta-label" style="margin-bottom: 40px;">Selected Software Execution</p>
+            
+            <div class="project-row">
+                <div class="project-name">Vinayaka Systems</div>
+                <div class="project-desc">An asynchronous multi-agent orchestration engine built to coordinate autonomous task execution loops. Integrates deterministic error-handling state machines to guarantee runtime state recovery.</div>
+                <div class="project-tech">python / async-io</div>
+            </div>
+
+            <div class="project-row">
+                <div class="project-name">Project Maarg</div>
+                <div class="project-desc">A routing engine optimized for low-latency path computation across dynamic graph structures. Implements custom data serialization layouts to reduce traversal overhead during path execution.</div>
+                <div class="project-tech">python / data-structs</div>
+            </div>
+        </div>
+
+        <!-- CONTEXT / MANIFESTO -->
+        <div class="details-grid">
+            <div class="grid-col-left">
+                <h2 class="section-headline">Systems Philosophy</h2>
+            </div>
+            <div class="grid-col-right">
+                <p class="manifesto-text">
+                    Operating under a decentralized, text-first branding framework to keep the structural focus entirely on operational logic. True minimalism means dropping empty decoration so that the complexity of the execution can stand alone.
+                </p>
+                
+                <!-- PRECISE, UNADORNED DIRECT LINKS -->
+                <div class="connect-links">
+                    <a href="https://github.com" target="_blank" class="luxury-link">
+                        GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/neel-dev-5a9142401/" target="_blank" class="luxury-link">
+                        LinkedIn
+                    </a>
+                    <a href="https://x.com/Subhroneel76483" target="_blank" class="luxury-link">
+                        X
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CLEAN FOOTER -->
+        <footer>
+            <div>© 2026 neel_dev.</div>
+            <div>Minimal engineering portfolio.</div>
+        </footer>
+
+    </main>
+
+</body>
+</html>
